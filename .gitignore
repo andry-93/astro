@@ -1,0 +1,43 @@
+# --- Зависимости и сборка (Node.js / Astro) ---
+node_modules/
+dist/
+.astro/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# --- Переменные окружения и секреты ---
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# --- Операционная система (macOS) ---
+.DS_Store
+.AppleDouble
+.LSOverride
+._*
+.Spotlight-V100
+.Trashes
+
+# --- Редакторы и локальные кэши ---
+.vscode/*
+!.vscode/settings.json
+!.vscode/extensions.json
+.idea/
+*.swp
+*.swo
+*~
+
+# --- Obsidian и база знаний (astro-docs) ---
+# Системный кэш и рабочие области самого приложения Obsidian
+astro-docs/.obsidian/workspace*.json
+astro-docs/.obsidian/cache
+astro-docs/.trash/
+
+# Персональные данные клиентов, сырые JSON и история замен (НЕ пушить в Git!)
+astro-docs/Clients/
+**/.staging-*/
+**/.history/
