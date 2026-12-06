@@ -37,11 +37,12 @@
 │           ├── raw/                 # Исходные JSON-ответы API и парсеров
 │           ├── Transits/            # Заметки транзитов (*-Транзиты.md, *-Расшифровка.md)
 │           └── Horror/              # Заметки хораров (*-Хорар.md, *-Расшифровка.md)
-├── astro-agent.mjs                  # CLI-модуль (Node.js): API-запросы, парсинг, кэш, рендер Markdown
-├── astro-agent.test.mjs             # Набор unit-тестов (node:test)
+├── astro_agent.py                   # CLI-модуль (Python): API-запросы, парсинг, кэш, рендер Markdown
+├── test_astro_agent.py              # Набор unit-тестов (pytest)
 ├── transit-agent.md                 # Подробная спецификация агента транзитов
 ├── horary-agent.md                  # Подробная спецификация агента хораров
-├── package.json                     # Зависимости (lz-string, astronomia)
+├── requirements.txt                 # Зависимости (httpx, lzstring, pyswisseph, pytest)
+├── pyproject.toml                   # Метаданные проекта и настройки pytest
 └── README.md
 ```
 
@@ -50,14 +51,15 @@
 ## Быстрый старт
 
 ### 1. Требования и установка
-* **Node.js** версии `18` или новее.
+* **Python** версии `3.11` или новее.
 * **Obsidian** (для просмотра и навигации по базе знаний).
 
-Установите зависимости и проверьте работоспособность модуля тестами:
+Создайте виртуальное окружение, установите зависимости и проверьте работоспособность модуля тестами:
 
 ```bash
-npm ci
-npm test
+python3 -m venv .venv
+.venv/bin/pip install -r requirements.txt
+.venv/bin/python -m pytest
 ```
 
 ### 2. Подключение хранилища в Obsidian
@@ -74,23 +76,23 @@ npm test
 
 ---
 
-## CLI-интерфейс модуля (`astro-agent.mjs`)
+## CLI-интерфейс модуля (`astro_agent.py`)
 
 Модуль принимает один JSON-объект через `stdin` и возвращает JSON-результат в `stdout` (персональные данные никогда не передаются через аргументы командной строки):
 
 ```bash
 # Поиск населённого пункта и IANA timeZone
-node astro-agent.mjs <<'JSON'
+.venv/bin/python astro_agent.py <<'JSON'
 {"action":"search_locality","name":"Минск"}
 JSON
 
 # Определение исторического UTC-смещения
-node astro-agent.mjs <<'JSON'
+.venv/bin/python astro_agent.py <<'JSON'
 {"action":"utc_offsets","timeZone":"Europe/Minsk","date":"2026-12-05","time":"20:00"}
 JSON
 
 # Список клиентов в базе
-node astro-agent.mjs <<'JSON'
+.venv/bin/python astro_agent.py <<'JSON'
 {"action":"list_clients"}
 JSON
 ```

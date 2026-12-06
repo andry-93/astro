@@ -21,10 +21,10 @@ description: Построение, сохранение и классическ�
 1. Уточни имя и фамилию клиента для папки. Модуль сам проверяет базу `Clients/` и переиспользует существующую папку; при ответе `new_client` покажи `candidates` и уточни, тот ли это человек (повтор с `client.slug`), либо подтверди нового (`confirmNewClient: true`).
 2. Получи ссылку Sotis вида `https://sotis-online.ru/?chr=dt:...;...&opt=scr:Horary2` **или** местные дату, точное время и место вопроса. Если пользователь сформулировал вопрос — сохрани его в поле `question`.
 3. Для ручного места используй `search_locality`, затем `utc_offsets`. Не выдумывай координаты, время или часовой пояс. Sotis отдаёт Плацидус; Региомонтан модуль рассчитывает локально.
-4. Запусти модуль из корня проекта, передавая JSON через stdin:
+4. Запусти модуль из корня проекта, передавая JSON через stdin (если `.venv` не создан, используй `python3 astro_agent.py`):
 
 ```sh
-node astro-agent.mjs <<'JSON'
+.venv/bin/python astro_agent.py <<'JSON'
 {"action":"horary","client":{"firstName":"Иван","lastName":"Иванов"},"link":"https://sotis-online.ru/?chr=dt:...;...&opt=scr:Horary2","question":"Стоит ли соглашаться?"}
 JSON
 ```
@@ -89,7 +89,7 @@ request_fingerprint: "отпечаток из базовой заметки"
 
 ## Привязка к JSON
 
-Поля `speed`, `motion`, `degreesToSignEnd`, `daysToIngress`, `chart.regiomontanus` и `chart.moonVoidOfCourse` рассчитаны модулем локально по `astronomia`: в HTML Sotis скоростей нет, а параметр системы домов в URL Sotis не поддерживается. Это расчётные показатели по тем же дате, времени и координатам, а не поля исходной страницы.
+Поля `speed`, `motion`, `degreesToSignEnd`, `daysToIngress`, `chart.regiomontanus` и `chart.moonVoidOfCourse` рассчитаны модулем локально по `pyswisseph` (Швейцарские эфемериды): в HTML Sotis скоростей нет, а параметр системы домов в URL Sotis не поддерживается. Это расчётные показатели по тем же дате, времени и координатам, а не поля исходной страницы.
 
 - `chart.housesSystem` — `"Плацидус"`; `chart.houses[]` — куспиды (`house`, `longitude`, `sign`, `degree`). Основная сетка, если пользователь или база знаний не требуют другую.
 - `chart.regiomontanus.housesSystem` — `"Региомонтан"`; `chart.regiomontanus.houses[]` — вторая сетка. Не смешивай сетки в одном выводе; укажи, какая используется.

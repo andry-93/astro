@@ -1,11 +1,11 @@
-# --- Зависимости и сборка (Node.js / Astro) ---
-node_modules/
+# --- Python / зависимости ---
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
 dist/
 .astro/
-npm-debug.log*
-yarn-debug.log*
-yarn-error.log*
-pnpm-debug.log*
 
 # --- Переменные окружения и секреты ---
 .env
